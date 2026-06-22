@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fútbol Libre Plus - Ver Deportes en Vivo</title>
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Hls.js Library for HLS streaming support -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i data-lucide="play-circle" class="live-pulse-icon"></i>
+                </div>
+                <h1>Fútbol<span>Libre+</span></h1>
+                <span class="badge badge-live">EN VIVO</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-tab="all"><i data-lucide="calendar"></i> Partidos de Hoy</a>
+            </nav>
+            
+            <div class="time-widget">
+                <i data-lucide="clock"></i>
+                <span id="current-time">00:00:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Section 1: Main Title -->
+        <div class="page-title-section">
+            <h2 class="main-page-title">Ver Futbol Libre Para Todos en Vivo</h2>
+            <p class="sub-page-title">Futbol Libre es una plataforma donde puedes ver todos tus Partidos de Futbol favoritos gratis. Ver Fútbol Libre TV online en vivo y en directo. Canales gratis de stream para ver partidos del fútbol argentino, Liga Profesional, Copa Libertadores, Liga 1, Copa Sudamericana, LaLiga, Serie A, Primera División, Liga Pro y Champions League entre otros.</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="player-column">
+
+                <div class="player-card">
+                    <div class="video-wrapper">
+                        <video id="video-player" poster="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200&auto=format&fit=crop" autoplay controls playsinline></video>
+                        <iframe id="embedded-player" title="Reproductor embebido" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <div class="player-overlay" id="player-overlay">
+                            <div class="overlay-spinner"></div>
+                            <p>Sintonizando señal en vivo...</p>
+                        </div>
+                        <div class="hud-info" id="hud-info">
+                            <span class="hud-channel-name"><i data-lucide="radio"></i> Selecciona un canal</span>
+                            <span class="hud-resolution">Auto</span>
+                        </div>
+                    </div>
+                    <button class="btn-reload-stream" id="reload-stream-btn">
+                        <i data-lucide="refresh-cw"></i> Recargar Pagina
+                    </button>
+                </div>
+            </div>
+
+            <div class="schedule-column">
+                <div class="schedule-card">
+                    <div class="schedule-header">
+                        <div>
+                            <h3><i data-lucide="play"></i> <span id="agenda-title">Agenda de Transmisiones</span></h3>
+                            <p class="agenda-source" id="agenda-source">Cargando fuente...</p>
+                        </div>
+                        <div class="live-badge"><span class="live-dot"></span> <span id="live-count">0</span> EN VIVO</div>
+                    </div>
+                    <div class="accordion-container" id="match-accordion-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="channel-catalog-section">
+            <h2 class="catalog-title">Ver Canales de Futbol Online en Vivo y en Directo</h2>
+            <div class="channel-card-grid">
+                <!-- ESPN 1 -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9mcmlrYS52aXZvbGF0YW16Lm9yZy9lc3BuL3RyYWNrcy12MWExL21vbm8ubTN1OD9pcD0xODkuMjE3Ljg3LjE4JnRva2VuPTQ3MjgwMzA4ZTQ5ZWFjNGM1NTgyYTMwY2VhMGIzOTViNGZiZmNhMmEtYjctMTc4MjE0ODk4NC0xNzgyMDk0OTg0" data-name="ESPN 1">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/ESPN_wordmark.svg" class="channel-card-logo" alt="ESPN 1">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">ESPN 1</h3>
+                        <p class="channel-card-description">Ver ESPN 1 online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- DirecTV Sports -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvZHNwb3J0c2FyLnBocA==" data-name="DirecTV Sports">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/DSports.svg" class="channel-card-logo" alt="DirecTV Sports">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">DirecTV Sports</h3>
+                        <p class="channel-card-description">Ver DSports online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- DirecTV Sports OP 2 -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpzLm9yZy9jYW5hbC5waHA/c3RyZWFtPWRzcG9ydHM=" data-name="DirecTV Sports OP 2">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/DSports.svg" class="channel-card-logo" alt="DirecTV Sports OP 2">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">DirecTV Sports OP 2</h3>
+                        <p class="channel-card-description">Ver DSports OP 2 online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- TyC Sports -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpzLm9yZy9jYW5hbC5waHA/c3RyZWFtPXR5Y3Nwb3J0cw==" data-name="TyC Sports">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/TyC_Sports_logo.svg" class="channel-card-logo" alt="TyC Sports">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">TyC Sports</h3>
+                        <p class="channel-card-description">Ver TyC Sports online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- Win Sports+ -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvd2luc3BvcnRzLnBocA==" data-name="Win Sports+">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Win_Sports%2B_logo.svg" class="channel-card-logo" alt="Win Sports+">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">Win Sports+</h3>
+                        <p class="channel-card-description">Ver Win Sports+ online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- Fox Sports -->
+                <div class="channel-card" data-url="eventos.html?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvZm94MXVzLnBocA==" data-name="Fox Sports">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Fox_Sports_wordmark_logo.svg" class="channel-card-logo" alt="Fox Sports">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">Fox Sports</h3>
+                        <p class="channel-card-description">Ver Fox Sports online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- TUDN -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvZHNwb3J0c2FyLnBocA==" data-name="TUDN">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/TUDN_Logo.svg" class="channel-card-logo" alt="TUDN">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">TUDN</h3>
+                        <p class="channel-card-description">Ver TUDN online en vivo en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- ESPN Premium -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvZXNwbnByZW1pdW0ucGhw" data-name="ESPN Premium">
+                    <div class="channel-card-header">
+                        <div class="logo-premium-wrapper">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/ESPN_wordmark.svg" class="channel-card-logo" alt="ESPN Premium">
+                            <div class="premium-tag">PREMIUM</div>
+                        </div>
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">ESPN Premium</h3>
+                        <p class="channel-card-description">Ver ESPN Premium en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- TNT Sports -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvdG50c3BvcnRzYXIucGhw" data-name="TNT Sports">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/TNT_Sports_%282023%29.svg" class="channel-card-logo" alt="TNT Sports">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">TNT Sports</h3>
+                        <p class="channel-card-description">Ver TNT Sports online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- CazéTV -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvY2F6ZTIucGhw" data-name="CazéTV">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Logo_Caz%C3%A9TV.png" class="channel-card-logo" alt="CazéTV">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">CazéTV</h3>
+                        <p class="channel-card-description">Ver CazéTV online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- SporTV -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvc3BvcnR2YnIucGhw" data-name="SporTV">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/SporTV_2017_logo.svg" class="channel-card-logo" alt="SporTV">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">SporTV</h3>
+                        <p class="channel-card-description">Ver SporTV online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+
+                <!-- Telemundo -->
+                <div class="channel-card" data-url="?r=aHR0cHM6Ly9sYXRhbXZpZHpzLm9yZy9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kb3VzYQ==" data-name="Telemundo">
+                    <div class="channel-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Telemundo_logo_2018.svg" class="channel-card-logo" alt="Telemundo">
+                    </div>
+                    <div class="channel-card-body">
+                        <h3 class="channel-card-name">Telemundo</h3>
+                        <p class="channel-card-description">Ver Telemundo online en vivo y en directo.</p>
+                        <button class="channel-card-btn">Ver Canal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Fútbol Libre Plus. Diseñado con fines educativos y demostrativos. <a href="#" id="dmca-toggle-link" style="color: var(--accent); margin-left: 10px; text-decoration: none;">DMCA / Exención</a></p>
+            <p class="disclaimer">Esta plataforma no aloja canales ni almacena archivos multimedia. Actúa exclusivamente como un cliente reproductor multimedia interactivo.</p>
+        </div>
+    </footer>
+
+    <!-- DMCA Disclaimer Modal -->
+    <div class="modal" id="dmca-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i data-lucide="shield-alert"></i> Exención de Responsabilidad / DMCA</h3>
+                <button class="close-btn" id="dmca-close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Exención de Responsabilidad:</strong> Somos un proveedor de servicios de Internet que ofrece una plataforma que sólo muestra enlaces a contenidos audiovisuales ubicados en servidores de terceros y proveídos y / o transmitidos por terceros. Nadie puede responsabilizarnos de alojar contenido con copyright ya que nosotros no alojamos ningún contenido con derechos de autor ni tampoco transmitimos ningún contenido audiovisual.</p>
+                
+                <p>Por favor: AverigÃƒÂ¼e bien en quÃƒÂ© sitio web están realmente alojados sus archivos, o contenido audiovisual antes de culparnos de infringir derechos de autor.</p>
+                
+                <ul>
+                    <li>Los enlaces que figuran en esta web han sido encontrados en diferentes webs de streaming online (ustream.tv, livestream.com, youtube.com, telerium.tv, mips.tv, facebook.com, liveflash.tv, sawlive.tv, castamp.com, limpi.tv, ok.ru entre otros”¦) y desconocemos si los mismos tienen contratos de cesión de derechos sobre estos partidos o eventos de pago para reproducirlos, alojarlos o permitir verlos.</li>
+                    <li>Todas las marcas aquí mencionadas y logos están registrados por sus legítimos propietarios y solamente se emplean en referencia a las mismas y con un fin de cita o comentario, de acuerdo con el artículo 32 LPI.</li>
+                    <li>No nos hacemos responsables del uso indebido que puedas hacer del contenido de nuestra pÃƒÂ¡gina.</li>
+                    <li>En ningún caso o circunstancia se podrá responsabilizar directamente o indirectamente al propietario ni a los colaboradores del ilícito uso de la información contenida. Así mismo tampoco se nos podrá responsabilizar directamente o indirectamente del incorrecto uso o mala interpretaciÃƒÂ³n que se haga de la información y servicios incluidos. Igualmente quedará fuera de nuestra responsabilidad el material al que usted pueda acceder desde nuestros enlaces.</li>
+                    <li>Si en tu país este tipo de pÃƒÂ¡gina está prohibido, tú y solo tú eres el responsable de la entrada.</li>
+                    <li>Si decides permanecer es porque has leído, comprendido y aceptas las condiciones de esta pÃƒÂ¡gina.</li>
+                    <li>Todo el contenido ha sido exclusivamente sacado de sitios públicos de Internet, por lo que este material es considerado de libre distribuciÃƒÂ³n. En ningún artículo legal se menciona la prohibiciÃƒÂ³n de material libre por lo que esta pÃƒÂ¡gina no infringe en ningún caso la ley. Si alguien tiene alguna duda o problema al respecto, no dude en ponerse en contacto con nosotros.</li>
+                </ul>
+
+                <p>Si usted es propietario de derechos de autor o agente del mismo y cree que cualquier envío de usuario u otro contenido infringe sus derechos, puede enviar una notificación conforme a la Ley de Derechos de Autor del Milenio Digital (“DMCA”) proporcionando la siguiente información en formato electrónico:</p>
+                <ol>
+                    <li>Una firma física o electrÃƒÂ³nica de una persona autorizada para actuar en nombre del propietario de los derechos de autor que presuntamente se ha infringido.</li>
+                    <li>IdentificaciÃƒÂ³n de la obra con derechos de autor que se afirma que se ha infringido.</li>
+                    <li>IdentificaciÃƒÂ³n del material que se reclama como infractor o como sujeto de una actividad infractora y que debe eliminarse.</li>
+                    <li>InformaciÃƒÂ³n razonablemente suficiente para permitir el contacto con usted (direcciÃƒÂ³n, teléfono y correo electrónico).</li>
+                    <li>Una declaración de buena fe de que el uso del material no está autorizado por el propietario de los derechos de autor, su agente o la ley; y una declaración de que la información en la notificación es precisa y, bajo pena de perjurio, que está autorizado a actuar en nombre del propietario de un derecho exclusivo que presuntamente se ha infringido.</li>
+                </ol>
+
+                <p>Una vez que se recibe un aviso completo y correcto de la reclamación de infracción de derechos de autor, o si llega a creer de buena fe que un video en el servicio puede contener material que infrinja los derechos de autor, es política de la plataforma:</p>
+                <ol type="a">
+                    <li>Eliminar o deshabilitar el acceso al contenido enviado identificado en el aviso de infracción reclamada.</li>
+                    <li>Notificar al proveedor de contenido, miembro o usuario que ha eliminado o deshabilitado el acceso al contenido.</li>
+                    <li>Terminar, en circunstancias apropiadas, las cuentas de suscriptores y titulares que sean infractores reincidentes.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>

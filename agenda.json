@@ -1,0 +1,105 @@
+[
+    {
+        "id":  1,
+        "tournament":  "Copa Mundial",
+        "status":  "live",
+        "time":  "16:00",
+        "sport":  "soccer",
+        "team1":  {
+                      "name":  "Uruguay",
+                      "logo":  "UY",
+                      "score":  2
+                  },
+        "team2":  {
+                      "name":  "Islas de Cabo Verde",
+                      "logo":  "CV",
+                      "score":  2
+                  },
+        "channels":  [
+                         {
+                             "name":  "DirecTV Sports",
+                             "quality":  "Embed",
+                             "url":  "?r=aHR0cHM6Ly9sYXRhbXZpZHpmeS5vcmcvZHNwb3J0c2FyLnBocA=="
+                         },
+                         {
+                             "name":  "DirecTV Sports | OP 2",
+                             "quality":  "Calidad 720p",
+                             "url":  "https://playertest.longtailvideo.com/adaptive/bipbop/bipbop.m3u8"
+                         },
+                         {
+                             "name":  "DirecTV Sports | Solo LATAM",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8"
+                         },
+                         {
+                             "name":  "Das Erste",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                         },
+                         {
+                             "name":  "Disney+",
+                             "quality":  "Calidad 720p",
+                             "url":  "https://playertest.longtailvideo.com/adaptive/bipbop/bipbop.m3u8"
+                         },
+                         {
+                             "name":  "FOX Sports",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8"
+                         },
+                         {
+                             "name":  "VIX+",
+                             "quality":  "Calidad 720p",
+                             "url":  "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                         },
+                         {
+                             "name":  "SporTV",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://playertest.longtailvideo.com/adaptive/bipbop/bipbop.m3u8"
+                         },
+                         {
+                             "name":  "Telemundo",
+                             "quality":  "Calidad 720p",
+                             "url":  "https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8"
+                         },
+                         {
+                             "name":  "CazeTV",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                         }
+                     ]
+    },
+    {
+        "id":  2,
+        "tournament":  "Copa Chile",
+        "status":  "upcoming",
+        "time":  "18:00",
+        "sport":  "soccer",
+        "team1":  {
+                      "name":  "O\u0027Higgins",
+                      "logo":  "CL",
+                      "score":  0
+                  },
+        "team2":  {
+                      "name":  "Union Espanola",
+                      "logo":  "CL",
+                      "score":  0
+                  },
+        "channels":  [
+                         {
+                             "name":  "TNT Sports Premium",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                         },
+                         {
+                             "name":  "TNT Sports | OP 2",
+                             "quality":  "Calidad 720p",
+                             "url":  "https://playertest.longtailvideo.com/adaptive/bipbop/bipbop.m3u8"
+                         },
+                         {
+                             "name":  "Estadio TNT (Demo)",
+                             "quality":  "Calidad 1080p",
+                             "url":  "https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8"
+                         }
+                     ]
+    }
+]
